@@ -1,0 +1,10 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.ipynb text eol=lf
+# Byte-exact reference tables and pinned upstream/license files are hash verified.
+results/reference/** -text
+results/splits/** -text
+src/thesis3d/evaluation/_upstream/waymo_stability_index.py -text
+LICENSES/** -text

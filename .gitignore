@@ -1,0 +1,26 @@
+# Local paths and imported large research artifacts
+/local/
+/workspace/
+/data/
+/modele/
+/checkpoints/
+/runs/
+/outputs/
+/vendor/
+/build/
+/dist/
+/.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+*.pth
+*.pt
+*.pkl
+*.pcd
+*.bin
+*.zip
+*.tar*
+*.log
+.DS_Store
+Thumbs.db

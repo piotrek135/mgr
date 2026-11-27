@@ -1,0 +1,23 @@
+diff --git a/tools/dataset_converters/kitti_data_utils.py b/tools/dataset_converters/kitti_data_utils.py
+--- a/tools/dataset_converters/kitti_data_utils.py
++++ b/tools/dataset_converters/kitti_data_utils.py
+@@ -46,8 +46,17 @@ def get_image_path(idx,
+                    info_type='image_2',
+                    file_tail='.png',
+                    use_prefix_id=False):
+-    return get_kitti_info_path(idx, prefix, info_type, file_tail, training,
+-                               relative_path, exist_check, use_prefix_id)
++    try:
++        return get_kitti_info_path(idx, prefix, info_type, file_tail, training,
++                                   relative_path, exist_check, use_prefix_id)
++    except ValueError:
++        # KITTI uses PNG, while KITTI-compatible datasets such as DAIR-V2X
++        # may preserve their original JPEG images.
++        if exist_check and file_tail == '.png':
++            return get_kitti_info_path(idx, prefix, info_type, '.jpg',
++                                       training, relative_path, exist_check,
++                                       use_prefix_id)
++        raise
+ 
+ 
+ def get_label_path(idx,

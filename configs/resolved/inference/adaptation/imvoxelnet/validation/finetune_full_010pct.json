@@ -1,0 +1,34 @@
+{
+  "base": "configs/models/imvoxelnet_inference.json",
+  "changes": [
+    {
+      "path": [
+        "load_from"
+      ],
+      "value": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/imvoxelnet/finetune_full/010pct/seed2026/epoch_8.pth"
+    },
+    {
+      "path": [
+        "test_evaluator"
+      ],
+      "value": [
+        {
+          "ann_file": "${WORKSPACE}/data/processed/dair_i_kitti_level/dair_i_level_infos_val.pkl",
+          "backend_args": null,
+          "metric": "bbox",
+          "type": "KittiMetric"
+        },
+        {
+          "out_file_path": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/imvoxelnet/finetune_full/010pct/seed2026/evaluation/predictions.pkl",
+          "type": "DumpResults"
+        }
+      ]
+    },
+    {
+      "path": [
+        "work_dir"
+      ],
+      "value": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/imvoxelnet/finetune_full/010pct/seed2026/evaluation"
+    }
+  ]
+}

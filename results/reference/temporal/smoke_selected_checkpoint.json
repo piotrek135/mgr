@@ -1,0 +1,17 @@
+{
+  "model": "smoke",
+  "candidate": "continued_epoch8",
+  "score": 0.6574,
+  "selection_split": "development",
+  "selection_metric": "Car_3D_AP40_moderate_strict",
+  "all_candidates": {
+    "old_epoch3": 0.5812,
+    "old_epoch4": 0.2881,
+    "continued_epoch4": 0.447,
+    "continued_epoch5": 0.2755,
+    "continued_epoch6": 0.5531,
+    "continued_epoch7": 0.5662,
+    "continued_epoch8": 0.6574
+  },
+  "evaluation_used_for_selection": false
+}

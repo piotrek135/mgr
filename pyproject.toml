@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thesis3d"
+version = "1.0.0"
+authors = [{name = "Piotr Szczerba"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-NOTICE.md", "LICENSES/*"]
+description = "Reproduction of monocular 3D detection, scene geometry and SimpleTrack experiments"
+requires-python = ">=3.10,<3.13"
+dependencies = []
+
+[project.scripts]
+thesis3d-run = "thesis3d.experiments.run:main"
+thesis3d-prepare = "thesis3d.data.prepare:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

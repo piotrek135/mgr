@@ -1,0 +1,12 @@
+{
+  "smoke": {
+    "path": "modele/smoke-kitti/smoke_kitti_3class_20210929.pth",
+    "sha256": "d46d9bb0ef240d0c99535f17c3d20637af21269636909d0cbcf5e7acb127a7b1",
+    "url": "https://download.openmmlab.com/mmdetection3d/v0.1.0_models/smoke/smoke_dla34_pytorch_dlaneck_gn-all_8x4_6x_kitti-mono3d_20210929_015553-d46d9bb0.pth"
+  },
+  "imvoxelnet": {
+    "path": "modele/imvoxelnet-dair/imvoxelnet_kitti_vehicle_20210830.pth",
+    "sha256": "3d0ffdf4f5025ef2c0021a347a271adb9403cf3124f2c44b2b806ec759156852",
+    "url": "https://download.openmmlab.com/mmdetection3d/v1.0.0_models/imvoxelnet/imvoxelnet_4x8_kitti-3d-car/imvoxelnet_4x8_kitti-3d-car_20210830_003014-3d0ffdf4.pth"
+  }
+}

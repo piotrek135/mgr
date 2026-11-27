@@ -1,0 +1,69 @@
+{
+  "base": "configs/models/imvoxelnet_training.json",
+  "changes": [
+    {
+      "path": [
+        "load_from"
+      ],
+      "value": "${WORKSPACE}/modele/imvoxelnet-dair/imvoxelnet_kitti_vehicle_20210830.pth"
+    },
+    {
+      "path": [
+        "model",
+        "backbone",
+        "frozen_stages"
+      ],
+      "value": 1
+    },
+    {
+      "path": [
+        "model",
+        "backbone",
+        "norm_cfg",
+        "requires_grad"
+      ],
+      "value": false
+    },
+    {
+      "path": [
+        "model",
+        "backbone",
+        "norm_eval"
+      ],
+      "value": true
+    },
+    {
+      "path": [
+        "optim_wrapper",
+        "paramwise_cfg"
+      ],
+      "value": {
+        "custom_keys": {
+          "backbone": {
+            "decay_mult": 1.0,
+            "lr_mult": 0.1
+          }
+        }
+      }
+    },
+    {
+      "path": [
+        "resume"
+      ],
+      "value": false
+    },
+    {
+      "path": [
+        "train_cfg",
+        "val_interval"
+      ],
+      "value": 9
+    },
+    {
+      "path": [
+        "work_dir"
+      ],
+      "value": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/imvoxelnet/finetune_partial/100pct/seed2026"
+    }
+  ]
+}

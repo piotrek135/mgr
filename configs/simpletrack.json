@@ -1,0 +1,22 @@
+{
+  "version": "simpletrack_spd_v1",
+  "upstream_commit": "05c96bb7ed98fc179856f327544612a66c839b5e",
+  "score_threshold": 0.1,
+  "max_gap_seconds": 0.5,
+  "upstream_configs": {
+    "Car": "configs/waymo_configs/vc_kf_giou.yaml",
+    "Pedestrian": "configs/waymo_configs/pd_kf_giou.yaml",
+    "Cyclist": "configs/waymo_configs/vc_kf_giou.yaml"
+  },
+  "overrides": {
+    "running.score_threshold": 0.1,
+    "data_loader.pc": false,
+    "data_loader.nms": false
+  },
+  "output_rule": "mot_3d.data_protos.Validity.valid",
+  "diagnostics": {
+    "matching_score": 0.1,
+    "matching_2d_iou": 0.25
+  },
+  "protocol_note": "Fixed configuration, not tuned on evaluation GT. Upstream Waymo KF/GIoU presets with common score threshold 0.1. Cyclist uses the vehicle preset as an explicit generic choice. All frames are key frames. No additional loader NMS; inputs already contain detector postprocessing. No point cloud is supplied. Native lifecycle is measured in processed frames."
+}

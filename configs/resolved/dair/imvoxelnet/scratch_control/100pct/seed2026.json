@@ -1,0 +1,24 @@
+{
+  "base": "configs/models/imvoxelnet_training.json",
+  "changes": [
+    {
+      "path": [
+        "resume"
+      ],
+      "value": false
+    },
+    {
+      "path": [
+        "train_cfg",
+        "val_interval"
+      ],
+      "value": 9
+    },
+    {
+      "path": [
+        "work_dir"
+      ],
+      "value": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/imvoxelnet/scratch_control/100pct/seed2026"
+    }
+  ]
+}

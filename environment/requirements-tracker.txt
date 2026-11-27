@@ -1,0 +1,5 @@
+# Additional packages for the official mot_3d API; detector dependencies still needed.
+filterpy==1.4.5
+pyquaternion==0.9.9
+shapely==2.0.7
+PyYAML==6.0.3

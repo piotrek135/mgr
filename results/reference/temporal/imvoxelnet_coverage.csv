@@ -1,0 +1,4 @@
+class,variant,raw_gt_annotations,valid_projected_predictions_score_ge_01,independently_matched_observations,common_matched_observations,independent_matched_gt_percent
+Car,T0,43048,19652,18428,18420,42.808028247537635
+Car,D01,43048,19652,18428,18420,42.808028247537635
+Car,ST,43048,19651,18423,18420,42.796413306076936

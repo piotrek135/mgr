@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "file": "results/reference/dair_ap40.csv",
+      "source": "experiments/results/unified_evaluation_v1/main_metrics.csv",
+      "sha256": "edae3f1c78b691c6d1ff60252ddd8c80e5eb93029eb336c918d18f59079d6a61",
+      "published_sha256": "ed1869d30fc5cb7f7ca1d8ea4c8f6108ea23c3236964f978eddc0235e1de3f11"
+    },
+    {
+      "file": "results/reference/geometry/road_plane_fit.csv",
+      "source": "experiments/results/scene_geometry/final_geometry_v1/tables/road_plane_fit.csv",
+      "sha256": "1a920cc21167df394abef7e64da94cab0d9fc4eb99200919f908b1429ede6fcb",
+      "published_sha256": "1a920cc21167df394abef7e64da94cab0d9fc4eb99200919f908b1429ede6fcb"
+    },
+    {
+      "file": "results/reference/geometry/imvoxelnet_range_summary.csv",
+      "source": "experiments/results/scene_geometry/final_geometry_v1/tables/imvoxelnet_range_summary.csv",
+      "sha256": "12a60ca9ddde57092694b5af806a5422d65fc4e202027faadeab268f55d8cd95",
+      "published_sha256": "12a60ca9ddde57092694b5af806a5422d65fc4e202027faadeab268f55d8cd95"
+    },
+    {
+      "file": "results/reference/geometry/imvoxelnet_range_by_distance.csv",
+      "source": "experiments/results/scene_geometry/final_geometry_v1/tables/imvoxelnet_range_by_distance.csv",
+      "sha256": "22a22b38233fd40ecd5eed6bd239f1940223459e7491613a4f01556420d1e0ac",
+      "published_sha256": "22a22b38233fd40ecd5eed6bd239f1940223459e7491613a4f01556420d1e0ac"
+    },
+    {
+      "file": "results/reference/geometry/imvoxelnet_range_by_camera.csv",
+      "source": "experiments/results/scene_geometry/final_geometry_v1/tables/imvoxelnet_range_by_camera.csv",
+      "sha256": "2c2a9e9964f82daf3ddb2d63d2a3bec75a8a96321b98c2238358b5b787337234",
+      "published_sha256": "2c2a9e9964f82daf3ddb2d63d2a3bec75a8a96321b98c2238358b5b787337234"
+    },
+    {
+      "file": "results/reference/geometry/imvoxelnet_range_boundaries.csv",
+      "source": "experiments/results/scene_geometry/final_geometry_v1/tables/imvoxelnet_range_boundaries.csv",
+      "sha256": "c968aed801b712c7cdf389ba844072612c0616c09cb1462c4a917cf5dca3da25",
+      "published_sha256": "c968aed801b712c7cdf389ba844072612c0616c09cb1462c4a917cf5dca3da25"
+    },
+    {
+      "file": "results/reference/geometry/camera_catalog.csv",
+      "source": "experiments/results/scene_geometry/final_geometry_v1/tables/camera_catalog.csv",
+      "sha256": "ca8c558e20ef265926bd1b579fa19d245bd8c2a2cc24cd1832681248f6ad386e",
+      "published_sha256": "ca8c558e20ef265926bd1b579fa19d245bd8c2a2cc24cd1832681248f6ad386e"
+    },
+    {
+      "file": "results/reference/geometry/oracle_anchor_summary.csv",
+      "source": "experiments/results/scene_geometry/refined_ground_postprocessing_v2/tables/oracle_anchor_summary.csv",
+      "sha256": "e3853bd7b62ebb48f1332c75c7b68422981268b42d4517ec858f061f58652f0e",
+      "published_sha256": "e3853bd7b62ebb48f1332c75c7b68422981268b42d4517ec858f061f58652f0e"
+    },
+    {
+      "file": "results/reference/geometry/correction_audits.csv",
+      "source": "experiments/results/scene_geometry/refined_ground_postprocessing_v2/tables/correction_audits.csv",
+      "sha256": "461e04aae4cf2811305c385df11de31119489be9a783a8472dd2e3834a6ea250",
+      "published_sha256": "b9fae46dbae1a936b163edaa653d1e21830579431cfb983934aeaff1ff143912"
+    },
+    {
+      "file": "results/reference/temporal/ap_comparison.csv",
+      "source": "experiments/results/temporal/simpletrack_continued_models_v1/tables/ap_comparison.csv",
+      "sha256": "8eedb301187dfa8fa9202635cc387d322b8b665187dce6ca3e0d74e2af4ae609",
+      "published_sha256": "aae2381a1e5f2ca9f3a98ddfb6460c7002a54771366a489e28054434c0bb981f"
+    },
+    {
+      "file": "results/reference/temporal/ap_deltas.csv",
+      "source": "experiments/results/temporal/simpletrack_continued_models_v1/tables/ap_deltas.csv",
+      "sha256": "fc47558593d2f59248ad6dc59fd55ee9fa91ccdcea7a7a2082f4ce37928906b9",
+      "published_sha256": "fc47558593d2f59248ad6dc59fd55ee9fa91ccdcea7a7a2082f4ce37928906b9"
+    },
+    {
+      "file": "results/reference/temporal/smoke_coverage.csv",
+      "source": "experiments/results/temporal/simpletrack_continued_models_v1/diagnostics/smoke/evaluation/coverage.csv",
+      "sha256": "02f83e74257105a2f86f3506d903b7eefe20b12ea524de7500cb5385d06afac0",
+      "published_sha256": "02f83e74257105a2f86f3506d903b7eefe20b12ea524de7500cb5385d06afac0"
+    },
+    {
+      "file": "results/reference/temporal/imvoxelnet_coverage.csv",
+      "source": "experiments/results/temporal/simpletrack_continued_models_v1/diagnostics/imvoxelnet/evaluation/coverage.csv",
+      "sha256": "0671895153df9e24dbd7e19dc545955f02b2dbd463a0f663038eddcf5efc89ae",
+      "published_sha256": "0671895153df9e24dbd7e19dc545955f02b2dbd463a0f663038eddcf5efc89ae"
+    },
+    {
+      "file": "results/reference/../splits/spd_frame_manifest.csv",
+      "source": "experiments/results/temporal/data_preparation_v1/frame_manifest.csv",
+      "sha256": "3c64aa63ce4285114ebd0d0ca20fc1514cdb1d1337184d6b6b35adb1639a242a",
+      "published_sha256": "3c64aa63ce4285114ebd0d0ca20fc1514cdb1d1337184d6b6b35adb1639a242a"
+    },
+    {
+      "file": "results/reference/../splits/spd_sequence_manifest.csv",
+      "source": "experiments/results/temporal/data_preparation_v1/sequence_manifest.csv",
+      "sha256": "f4d8bbad6a7fe9c7a4f42694a690e3e491c8b6644d763e29e05078c046e711d8",
+      "published_sha256": "f4d8bbad6a7fe9c7a4f42694a690e3e491c8b6644d763e29e05078c046e711d8"
+    },
+    {
+      "file": "results/reference/../splits/spd_gt_track_exclusions.json",
+      "source": "experiments/results/temporal/data_preparation_v1/gt_track_exclusions.json",
+      "sha256": "fbd67368db02980e57f46369864676a30848acb86a75272b46d60b4f3319b0b7",
+      "published_sha256": "fbd67368db02980e57f46369864676a30848acb86a75272b46d60b4f3319b0b7"
+    },
+    {
+      "file": "results/reference/../splits/dair_train.txt",
+      "source": "data/processed/dair_i_kitti_level/ImageSets/train.txt",
+      "sha256": "ab11399fbf3500933ebb9f432c559bb3ec40013f3029c61df5bcf7d070d2febb",
+      "published_sha256": "ab11399fbf3500933ebb9f432c559bb3ec40013f3029c61df5bcf7d070d2febb"
+    },
+    {
+      "file": "results/reference/../splits/dair_val.txt",
+      "source": "data/processed/dair_i_kitti_level/ImageSets/val.txt",
+      "sha256": "db6957dfa1012e9734211d71369f15f6914c088382b9a141e919ba85b2acc670",
+      "published_sha256": "db6957dfa1012e9734211d71369f15f6914c088382b9a141e919ba85b2acc670"
+    },
+    {
+      "file": "results/reference/../splits/dair_test.txt",
+      "source": "data/processed/dair_i_kitti_level/ImageSets/test.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "results/reference/../splits/dair_trainval.txt",
+      "source": "data/processed/dair_i_kitti_level/ImageSets/trainval.txt",
+      "sha256": "5efefe37f6973a8ad8b612964e832276cfad725cb9ad1f359a9e02a0345df063",
+      "published_sha256": "5efefe37f6973a8ad8b612964e832276cfad725cb9ad1f359a9e02a0345df063"
+    },
+    {
+      "file": "results/reference/temporal/training_comparison.csv",
+      "source": "corrected_iou_v1 transfer_control + final SimpleTrack T0 comparison",
+      "note": "numeric extraction only; no evaluation",
+      "published_sha256": "ceeac4b4c3888c5fd6ed6ab6d9b7a7de41509280d28586034c7542161cc09ab6"
+    },
+    {
+      "file": "results/reference/geometry/projection_shifts.csv",
+      "source": "experiments/results/scene_geometry/final_geometry_v1/calibration_variants/variant_audit.csv",
+      "published_sha256": "4086d9941852cb264744339e9cb6e371a628cf2a7ecc3c0ef60ed6f33edf1501"
+    },
+    {
+      "file": "results/reference/temporal/development_checkpoints.csv",
+      "source": "experiments/results/temporal/spd_continued_finetuning_v1/tables/development_checkpoints.csv",
+      "published_sha256": "f0c818bdda63f1f517a4ece60fb287ad6eac13d827891e6859324533c037f4ca"
+    },
+    {
+      "file": "results/reference/temporal/si_comparison.csv",
+      "source": "experiments/results/temporal/stability_index_v1/tables/si_comparison.csv",
+      "sha256": "1967e387b40be69b1edf2b7b0b2d4b7635327de31478084fe1ee9e814e158465",
+      "published_sha256": "1967e387b40be69b1edf2b7b0b2d4b7635327de31478084fe1ee9e814e158465"
+    },
+    {
+      "file": "results/reference/temporal/si_deltas.csv",
+      "source": "experiments/results/temporal/stability_index_v1/tables/si_deltas.csv",
+      "sha256": "b2d8489a6fac6d15207132265f1aeac9b99657ac786d46267a0af70e2b301306",
+      "published_sha256": "b2d8489a6fac6d15207132265f1aeac9b99657ac786d46267a0af70e2b301306"
+    },
+    {
+      "file": "results/reference/temporal/parameter_accuracy.csv",
+      "source": "experiments/results/temporal/simpletrack_continued_models_v1/tables/parameter_accuracy_and_stability.csv",
+      "sha256": "75b920c1a2bfc06a03591ddf5cbcc45fb4f56974976331ad731eaac62a46632d",
+      "published_sha256": "a885a04d16494b3b569653e836f79063e044dec35111a7dc846217b4a4fa188c"
+    },
+    {
+      "file": "results/reference/minority/table_for_thesis.csv",
+      "source": "experiments/results/adaptation/final_finetuning_v1/diagnostics/smoke_pedestrian_cyclist_v2/table_for_thesis.csv",
+      "sha256": "6efc1bf0cbf90778f2bf230c79a0c72e08b95cf08524f2bcf17c0e2e3cb267d5",
+      "published_sha256": "6efc1bf0cbf90778f2bf230c79a0c72e08b95cf08524f2bcf17c0e2e3cb267d5"
+    },
+    {
+      "file": "results/reference/minority/matched_error_summary.csv",
+      "source": "experiments/results/adaptation/final_finetuning_v1/diagnostics/smoke_pedestrian_cyclist_v2/matched_error_summary.csv",
+      "sha256": "3abe5ab1b9d92856cb733953373332c81d8e59c75741f7b8c7fdb7794729d967",
+      "published_sha256": "3abe5ab1b9d92856cb733953373332c81d8e59c75741f7b8c7fdb7794729d967"
+    },
+    {
+      "file": "results/reference/minority/coverage_by_image_height.csv",
+      "source": "experiments/results/adaptation/final_finetuning_v1/diagnostics/smoke_pedestrian_cyclist_v2/coverage_by_image_height.csv",
+      "sha256": "cd326f0b2dbe8280864e78334692733b7785d13200d31c7af5d7252c67c03baa",
+      "published_sha256": "cd326f0b2dbe8280864e78334692733b7785d13200d31c7af5d7252c67c03baa"
+    },
+    {
+      "file": "results/reference/minority/matching_sensitivity.csv",
+      "source": "experiments/results/adaptation/final_finetuning_v1/diagnostics/smoke_pedestrian_cyclist_v2/matching_sensitivity.csv",
+      "sha256": "5b8fe45318e5f0ae93c46500f25849f23c6e4f534956bfbfe11e1e279a03753e",
+      "published_sha256": "5b8fe45318e5f0ae93c46500f25849f23c6e4f534956bfbfe11e1e279a03753e"
+    }
+  ],
+  "policy": "canonical final saved metrics; no new research computation"
+}

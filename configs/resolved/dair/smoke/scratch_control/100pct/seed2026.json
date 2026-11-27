@@ -1,0 +1,30 @@
+{
+  "base": "configs/models/smoke_training.json",
+  "changes": [
+    {
+      "path": [
+        "launcher"
+      ],
+      "value": "none"
+    },
+    {
+      "path": [
+        "load_from"
+      ],
+      "value": null
+    },
+    {
+      "path": [
+        "train_cfg",
+        "val_interval"
+      ],
+      "value": 9
+    },
+    {
+      "path": [
+        "work_dir"
+      ],
+      "value": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/smoke/scratch_control/100pct/seed2026"
+    }
+  ]
+}

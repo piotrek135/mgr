@@ -1,0 +1,4 @@
+{
+  "base": "configs/models/imvoxelnet_training.json",
+  "changes": []
+}

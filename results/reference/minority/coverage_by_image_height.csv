@@ -1,0 +1,7 @@
+class,bin,gt_objects,matched_objects,gt_coverage_percent
+Pedestrian,25-39 px,352,1,0.2840909090909091
+Pedestrian,40-79 px,2204,1354,61.433756805807626
+Pedestrian,>=80 px,755,700,92.71523178807946
+Cyclist,25-39 px,766,0,0.0
+Cyclist,40-79 px,588,385,65.47619047619048
+Cyclist,>=80 px,274,220,80.2919708029197

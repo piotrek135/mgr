@@ -1,0 +1,385 @@
+{
+  "base": "configs/models/imvoxelnet_training.json",
+  "changes": [
+    {
+      "path": [
+        "custom_hooks"
+      ],
+      "value": [
+        {
+          "group_scales": [
+            1.0
+          ],
+          "settings": {
+            "base_lr": 0.0001,
+            "decay_from_epoch": 7,
+            "final_epoch": 8,
+            "gamma": 0.1,
+            "model": "imvoxelnet",
+            "source_epoch": 3
+          },
+          "signature": "ccf80ca2c199881c31309fa3e7a39ca4eedd00d38a4c04fc029d1cb1698cbfa8",
+          "type": "SPDContinuationHook"
+        }
+      ]
+    },
+    {
+      "path": [
+        "custom_imports"
+      ],
+      "value": {
+        "allow_failed_imports": false,
+        "imports": [
+          "thesis3d.evaluation.spd",
+          "thesis3d.experiments.continuation"
+        ]
+      }
+    },
+    {
+      "path": [
+        "default_hooks",
+        "checkpoint",
+        "max_keep_ckpts"
+      ],
+      "value": -1
+    },
+    {
+      "path": [
+        "default_hooks",
+        "checkpoint",
+        "save_best"
+      ],
+      "value": null
+    },
+    {
+      "path": [
+        "load_from"
+      ],
+      "value": "${WORKSPACE}/experiments/results/temporal/spd_adapted_v2/train/imvoxelnet/epoch_3.pth"
+    },
+    {
+      "path": [
+        "param_scheduler"
+      ],
+      "value": []
+    },
+    {
+      "path": [
+        "test_cfg"
+      ],
+      "value": null
+    },
+    {
+      "path": [
+        "test_dataloader"
+      ],
+      "value": null
+    },
+    {
+      "path": [
+        "test_evaluator"
+      ],
+      "value": null
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "ann_file"
+      ],
+      "value": "${WORKSPACE}/data/processed/spd_kitti_level_v2/spd_v2_infos_train.pkl"
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "backend_args"
+      ],
+      "value": null
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "box_type_3d"
+      ],
+      "value": "LiDAR"
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "data_prefix"
+      ],
+      "value": {
+        "img": ""
+      }
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "data_root"
+      ],
+      "value": "${WORKSPACE}/data/raw/V2X-Seq-SPD/infrastructure-side/"
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "dataset"
+      ],
+      "delete": true
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "filter_empty_gt"
+      ],
+      "value": true
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "metainfo"
+      ],
+      "value": {
+        "classes": [
+          "Car"
+        ]
+      }
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "modality"
+      ],
+      "value": {
+        "use_camera": true,
+        "use_lidar": false
+      }
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "pipeline"
+      ],
+      "value": [
+        {
+          "backend_args": null,
+          "type": "LoadAnnotations3D"
+        },
+        {
+          "backend_args": null,
+          "type": "LoadImageFromFileMono3D"
+        },
+        {
+          "flip_ratio_bev_horizontal": 0.5,
+          "type": "RandomFlip3D"
+        },
+        {
+          "keep_ratio": true,
+          "scale": [
+            {
+              "__tuple__": [
+                1173,
+                352
+              ]
+            },
+            {
+              "__tuple__": [
+                1387,
+                416
+              ]
+            }
+          ],
+          "type": "RandomResize"
+        },
+        {
+          "point_cloud_range": [
+            0,
+            -39.68,
+            -3,
+            69.12,
+            39.68,
+            1
+          ],
+          "type": "ObjectRangeFilter"
+        },
+        {
+          "keys": [
+            "img",
+            "gt_bboxes_3d",
+            "gt_labels_3d"
+          ],
+          "type": "Pack3DDetInputs"
+        }
+      ]
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "test_mode"
+      ],
+      "value": false
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "times"
+      ],
+      "delete": true
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "type"
+      ],
+      "value": "KittiDataset"
+    },
+    {
+      "path": [
+        "val_dataloader",
+        "dataset",
+        "ann_file"
+      ],
+      "value": "${WORKSPACE}/data/processed/spd_kitti_level_v2/spd_v2_infos_development.pkl"
+    },
+    {
+      "path": [
+        "val_dataloader",
+        "dataset",
+        "data_prefix",
+        "img"
+      ],
+      "value": ""
+    },
+    {
+      "path": [
+        "val_dataloader",
+        "dataset",
+        "data_root"
+      ],
+      "value": "${WORKSPACE}/data/raw/V2X-Seq-SPD/infrastructure-side/"
+    },
+    {
+      "path": [
+        "val_dataloader",
+        "dataset",
+        "filter_empty_gt"
+      ],
+      "value": false
+    },
+    {
+      "path": [
+        "val_dataloader",
+        "dataset",
+        "pipeline"
+      ],
+      "value": [
+        {
+          "backend_args": null,
+          "type": "LoadImageFromFileMono3D"
+        },
+        {
+          "keep_ratio": true,
+          "scale": {
+            "__tuple__": [
+              1280,
+              384
+            ]
+          },
+          "type": "Resize"
+        },
+        {
+          "keys": [
+            "img"
+          ],
+          "meta_keys": {
+            "__tuple__": [
+              "img_path",
+              "ori_shape",
+              "img_shape",
+              "lidar2img",
+              "depth2img",
+              "cam2img",
+              "pad_shape",
+              "scale_factor",
+              "flip",
+              "pcd_horizontal_flip",
+              "pcd_vertical_flip",
+              "box_mode_3d",
+              "box_type_3d",
+              "img_norm_cfg",
+              "num_pts_feats",
+              "pcd_trans",
+              "sample_idx",
+              "pcd_scale_factor",
+              "pcd_rotation",
+              "pcd_rotation_angle",
+              "lidar_path",
+              "transformation_3d_flow",
+              "trans_mat",
+              "affine_aug",
+              "sweep_img_metas",
+              "ori_cam2img",
+              "cam2global",
+              "crop_offset",
+              "img_crop_offset",
+              "resize_img_shape",
+              "lidar2cam",
+              "ori_lidar2img",
+              "num_ref_frames",
+              "num_views",
+              "ego2global",
+              "axis_align_matrix",
+              "frame_id",
+              "sequence_id",
+              "timestamp_us",
+              "segment_id",
+              "tracking_frame",
+              "world_from_lidar",
+              "local_world_from_lidar",
+              "camera_key"
+            ]
+          },
+          "type": "Pack3DDetInputs"
+        }
+      ]
+    },
+    {
+      "path": [
+        "val_evaluator",
+        "ann_file"
+      ],
+      "value": "${WORKSPACE}/data/processed/spd_kitti_level_v2/spd_v2_infos_development.pkl"
+    },
+    {
+      "path": [
+        "val_evaluator",
+        "backend_args"
+      ],
+      "delete": true
+    },
+    {
+      "path": [
+        "val_evaluator",
+        "type"
+      ],
+      "value": "SPDNonTruncatedMetric"
+    },
+    {
+      "path": [
+        "work_dir"
+      ],
+      "value": "${WORKSPACE}/experiments/results/temporal/spd_continued_finetuning_v1/train/imvoxelnet"
+    }
+  ]
+}

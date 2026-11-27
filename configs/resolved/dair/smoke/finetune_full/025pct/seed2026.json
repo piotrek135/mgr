@@ -1,0 +1,26 @@
+{
+  "base": "configs/models/smoke_training.json",
+  "changes": [
+    {
+      "path": [
+        "train_cfg",
+        "val_interval"
+      ],
+      "value": 9
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "ann_file"
+      ],
+      "value": "dair_i_level_infos_train_025pct.pkl"
+    },
+    {
+      "path": [
+        "work_dir"
+      ],
+      "value": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/smoke/finetune_full/025pct/seed2026"
+    }
+  ]
+}

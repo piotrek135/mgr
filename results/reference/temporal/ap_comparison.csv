@@ -1,0 +1,17 @@
+model,checkpoint,class,split,variant,scope,frames,2D_AP40_moderate_strict,2D_AP40_moderate_loose,BEV_AP40_moderate_strict,BEV_AP40_moderate_loose,3D_AP40_moderate_strict,3D_AP40_moderate_loose
+smoke,continued_epoch8,Pedestrian,evaluation,T0,full,3441,6.3455,6.3455,0.0336,0.3579,0.0316,0.168
+smoke,continued_epoch8,Cyclist,evaluation,T0,full,3441,38.1953,38.1953,0.2178,2.9128,0.0925,2.4192
+smoke,continued_epoch8,Car,evaluation,T0,full,3441,20.8746,20.8746,2.4414,20.5564,0.5303,7.7806
+smoke,continued_epoch8,Pedestrian,evaluation,T0,near50,3441,9.3359,9.3359,0.0208,0.3261,0.0167,0.3032
+smoke,continued_epoch8,Cyclist,evaluation,T0,near50,3441,56.3799,56.3799,0.4474,6.6611,0.3591,4.8272
+smoke,continued_epoch8,Car,evaluation,T0,near50,3441,44.5893,44.5893,2.5979,54.308,0.1866,10.5366
+smoke,continued_epoch8,Pedestrian,evaluation,ST,full,3441,6.1556,6.1556,0.0474,0.3519,0.0395,0.1634
+smoke,continued_epoch8,Cyclist,evaluation,ST,full,3441,38.3237,38.3237,0.2292,3.3653,0.0844,2.4348
+smoke,continued_epoch8,Car,evaluation,ST,full,3441,20.9812,20.9812,2.4486,20.6498,0.5421,7.8046
+smoke,continued_epoch8,Pedestrian,evaluation,ST,near50,3441,8.7233,8.7233,0.0291,0.3243,0.0208,0.2927
+smoke,continued_epoch8,Cyclist,evaluation,ST,near50,3441,56.79,56.79,0.4533,6.9721,0.3902,5.0485
+smoke,continued_epoch8,Car,evaluation,ST,near50,3441,45.0743,45.0743,2.5772,54.7535,0.1903,10.6678
+imvoxelnet,continued_epoch7,Car,evaluation,T0,full,3441,36.5789,36.5789,22.8444,32.8482,9.0336,25.4693
+imvoxelnet,continued_epoch7,Car,evaluation,T0,near50,3441,96.7619,96.7619,72.6863,93.3823,26.4463,72.4991
+imvoxelnet,continued_epoch7,Car,evaluation,ST,full,3441,36.5672,36.5672,22.9566,32.9055,8.9932,25.4246
+imvoxelnet,continued_epoch7,Car,evaluation,ST,near50,3441,96.7938,96.7938,72.8682,93.3547,26.162,72.3395

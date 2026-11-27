@@ -1,0 +1,5 @@
+{
+  "workspace": "/absolute/path/to/data-and-results-workspace",
+  "mmdet3d": "/absolute/path/to/publication/vendor/mmdetection3d",
+  "simpletrack": "/absolute/path/to/publication/vendor/SimpleTrack"
+}

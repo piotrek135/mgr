@@ -1,0 +1,13 @@
+subset,boundary,objects
+all,x_min,0
+all,y_min,704
+all,z_min,74
+all,x_max,17275
+all,y_max,966
+all,z_max,2
+moderate,x_min,0
+moderate,y_min,96
+moderate,z_min,25
+moderate,x_max,5866
+moderate,y_max,463
+moderate,z_max,0

@@ -1,0 +1,14 @@
+[
+  {
+    "sequence_id": "0066",
+    "camera_key": "yizhuang16|172_18_16_101|1|151",
+    "class": "Car",
+    "track_id": "002059",
+    "split": "train",
+    "duplicate_frames": 144,
+    "minimum_object_separation_m": 22.869989363927097,
+    "reason": "same_class_track_id_assigned_to_multiple_objects_in_one_frame",
+    "policy": "preserve_all_boxes_for_detection_AP; exclude_whole_GT_track_from_temporal_identity_analysis",
+    "sequence_role": "unused_train"
+  }
+]

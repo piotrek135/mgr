@@ -1,0 +1,160 @@
+{
+  "base": "configs/models/smoke_inference.json",
+  "changes": [
+    {
+      "path": [
+        "custom_imports"
+      ],
+      "value": {
+        "allow_failed_imports": false,
+        "imports": [
+          "thesis3d.evaluation.spd"
+        ]
+      }
+    },
+    {
+      "path": [
+        "load_from"
+      ],
+      "value": "${WORKSPACE}/experiments/results/temporal/spd_continued_finetuning_v1/train/smoke/epoch_8.pth"
+    },
+    {
+      "path": [
+        "test_dataloader",
+        "dataset",
+        "ann_file"
+      ],
+      "value": "${WORKSPACE}/data/processed/spd_kitti_level_v2/spd_v2_infos_evaluation.pkl"
+    },
+    {
+      "path": [
+        "test_dataloader",
+        "dataset",
+        "data_prefix",
+        "img"
+      ],
+      "value": ""
+    },
+    {
+      "path": [
+        "test_dataloader",
+        "dataset",
+        "data_root"
+      ],
+      "value": "${WORKSPACE}/data/raw/V2X-Seq-SPD/infrastructure-side/"
+    },
+    {
+      "path": [
+        "test_dataloader",
+        "dataset",
+        "filter_empty_gt"
+      ],
+      "value": false
+    },
+    {
+      "path": [
+        "test_dataloader",
+        "dataset",
+        "pipeline"
+      ],
+      "value": [
+        {
+          "backend_args": null,
+          "type": "LoadImageFromFileMono3D"
+        },
+        {
+          "down_ratio": 4,
+          "img_scale": {
+            "__tuple__": [
+              1280,
+              384
+            ]
+          },
+          "type": "AffineResize"
+        },
+        {
+          "keys": [
+            "img"
+          ],
+          "meta_keys": {
+            "__tuple__": [
+              "img_path",
+              "ori_shape",
+              "img_shape",
+              "lidar2img",
+              "depth2img",
+              "cam2img",
+              "pad_shape",
+              "scale_factor",
+              "flip",
+              "pcd_horizontal_flip",
+              "pcd_vertical_flip",
+              "box_mode_3d",
+              "box_type_3d",
+              "img_norm_cfg",
+              "num_pts_feats",
+              "pcd_trans",
+              "sample_idx",
+              "pcd_scale_factor",
+              "pcd_rotation",
+              "pcd_rotation_angle",
+              "lidar_path",
+              "transformation_3d_flow",
+              "trans_mat",
+              "affine_aug",
+              "sweep_img_metas",
+              "ori_cam2img",
+              "cam2global",
+              "crop_offset",
+              "img_crop_offset",
+              "resize_img_shape",
+              "lidar2cam",
+              "ori_lidar2img",
+              "num_ref_frames",
+              "num_views",
+              "ego2global",
+              "axis_align_matrix",
+              "frame_id",
+              "sequence_id",
+              "timestamp_us",
+              "segment_id",
+              "tracking_frame",
+              "world_from_lidar",
+              "local_world_from_lidar",
+              "camera_key"
+            ]
+          },
+          "type": "Pack3DDetInputs"
+        }
+      ]
+    },
+    {
+      "path": [
+        "test_evaluator"
+      ],
+      "value": [
+        {
+          "ann_file": "${WORKSPACE}/data/processed/spd_kitti_level_v2/spd_v2_infos_evaluation.pkl",
+          "metric": "bbox",
+          "type": "SPDNonTruncatedMetric"
+        },
+        {
+          "out_file_path": "${WORKSPACE}/experiments/results/temporal/spd_continued_finetuning_v1/inference/smoke/evaluation/predictions.pkl",
+          "type": "DumpResults"
+        }
+      ]
+    },
+    {
+      "path": [
+        "work_dir"
+      ],
+      "value": "${WORKSPACE}/experiments/results/temporal/spd_continued_finetuning_v1/inference/smoke/evaluation"
+    },
+    {
+      "path": [
+        "load_from"
+      ],
+      "value": "${WORKSPACE}/experiments/results/temporal/spd_adapted_v2/train/smoke/epoch_4.pth"
+    }
+  ]
+}

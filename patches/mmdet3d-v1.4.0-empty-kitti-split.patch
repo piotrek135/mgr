@@ -1,0 +1,18 @@
+diff --git a/tools/dataset_converters/update_infos_to_v2.py b/tools/dataset_converters/update_infos_to_v2.py
+--- a/tools/dataset_converters/update_infos_to_v2.py
++++ b/tools/dataset_converters/update_infos_to_v2.py
+@@ -405,5 +405,6 @@ def update_kitti_infos(pkl_path, out_dir):
+     print('Start updating:')
+     converted_list = []
++    ignore_class_name = set()
+     for ori_info_dict in mmengine.track_iter_progress(data_list):
+         temp_data_info = get_empty_standard_data_info()
+ 
+@@ -455,7 +456,6 @@ def update_kitti_infos(pkl_path, out_dir):
+         cam2img = ori_info_dict['calib']['P2']
+ 
+         anns = ori_info_dict.get('annos', None)
+-        ignore_class_name = set()
+         if anns is not None:
+             num_instances = len(anns['name'])
+             instance_list = []

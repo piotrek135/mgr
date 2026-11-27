@@ -1,0 +1,4 @@
+{
+  "base": "configs/models/smoke_training.json",
+  "changes": []
+}

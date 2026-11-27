@@ -1,0 +1,568 @@
+{
+  "auto_scale_lr": {
+    "base_batch_size": 16,
+    "enable": false
+  },
+  "backend_args": null,
+  "class_names": [
+    "Car"
+  ],
+  "data_root": "${WORKSPACE}/data/processed/dair_i_kitti_level/",
+  "dataset_type": "KittiDataset",
+  "default_hooks": {
+    "checkpoint": {
+      "interval": 1,
+      "max_keep_ckpts": 5,
+      "type": "CheckpointHook"
+    },
+    "logger": {
+      "interval": 50,
+      "type": "LoggerHook"
+    },
+    "param_scheduler": {
+      "type": "ParamSchedulerHook"
+    },
+    "sampler_seed": {
+      "type": "DistSamplerSeedHook"
+    },
+    "timer": {
+      "type": "IterTimerHook"
+    },
+    "visualization": {
+      "type": "Det3DVisualizationHook"
+    }
+  },
+  "default_scope": "mmdet3d",
+  "env_cfg": {
+    "cudnn_benchmark": false,
+    "dist_cfg": {
+      "backend": "nccl"
+    },
+    "mp_cfg": {
+      "mp_start_method": "fork",
+      "opencv_num_threads": 0
+    }
+  },
+  "find_unused_parameters": true,
+  "input_modality": {
+    "use_camera": true,
+    "use_lidar": false
+  },
+  "launcher": "none",
+  "load_from": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/imvoxelnet/finetune_full/100pct/seed2026/epoch_8.pth",
+  "log_level": "INFO",
+  "log_processor": {
+    "by_epoch": true,
+    "type": "LogProcessor",
+    "window_size": 50
+  },
+  "metainfo": {
+    "classes": [
+      "Car"
+    ]
+  },
+  "model": {
+    "backbone": {
+      "depth": 50,
+      "frozen_stages": 1,
+      "init_cfg": null,
+      "norm_cfg": {
+        "requires_grad": false,
+        "type": "BN"
+      },
+      "norm_eval": true,
+      "num_stages": 4,
+      "out_indices": {
+        "__tuple__": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "style": "pytorch",
+      "type": "mmdet.ResNet"
+    },
+    "bbox_head": {
+      "anchor_generator": {
+        "ranges": [
+          [
+            -0.16,
+            -39.68,
+            -1.78,
+            68.96,
+            39.68,
+            -1.78
+          ]
+        ],
+        "reshape_out": true,
+        "rotations": [
+          0,
+          1.57
+        ],
+        "sizes": [
+          [
+            3.9,
+            1.6,
+            1.56
+          ]
+        ],
+        "type": "AlignedAnchor3DRangeGenerator"
+      },
+      "bbox_coder": {
+        "type": "DeltaXYZWLHRBBoxCoder"
+      },
+      "diff_rad_by_sin": true,
+      "feat_channels": 256,
+      "in_channels": 256,
+      "loss_bbox": {
+        "beta": 0.1111111111111111,
+        "loss_weight": 2.0,
+        "type": "mmdet.SmoothL1Loss"
+      },
+      "loss_cls": {
+        "alpha": 0.25,
+        "gamma": 2.0,
+        "loss_weight": 1.0,
+        "type": "mmdet.FocalLoss",
+        "use_sigmoid": true
+      },
+      "loss_dir": {
+        "loss_weight": 0.2,
+        "type": "mmdet.CrossEntropyLoss",
+        "use_sigmoid": false
+      },
+      "num_classes": 1,
+      "type": "Anchor3DHead",
+      "use_direction_classifier": true
+    },
+    "coord_type": "LIDAR",
+    "data_preprocessor": {
+      "bgr_to_rgb": true,
+      "mean": [
+        123.675,
+        116.28,
+        103.53
+      ],
+      "pad_size_divisor": 32,
+      "std": [
+        58.395,
+        57.12,
+        57.375
+      ],
+      "type": "Det3DDataPreprocessor"
+    },
+    "n_voxels": [
+      216,
+      248,
+      12
+    ],
+    "neck": {
+      "in_channels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "num_outs": 4,
+      "out_channels": 64,
+      "type": "mmdet.FPN"
+    },
+    "neck_3d": {
+      "in_channels": 64,
+      "out_channels": 256,
+      "type": "OutdoorImVoxelNeck"
+    },
+    "prior_generator": {
+      "ranges": [
+        [
+          -0.16,
+          -39.68,
+          -3.08,
+          68.96,
+          39.68,
+          0.76
+        ]
+      ],
+      "rotations": [
+        0.0
+      ],
+      "type": "AlignedAnchor3DRangeGenerator"
+    },
+    "test_cfg": {
+      "max_num": 50,
+      "min_bbox_size": 0,
+      "nms_across_levels": false,
+      "nms_pre": 100,
+      "nms_thr": 0.01,
+      "score_thr": 0.1,
+      "use_rotate_nms": true
+    },
+    "train_cfg": {
+      "allowed_border": 0,
+      "assigner": {
+        "ignore_iof_thr": -1,
+        "iou_calculator": {
+          "type": "mmdet3d.BboxOverlapsNearest3D"
+        },
+        "min_pos_iou": 0.45,
+        "neg_iou_thr": 0.45,
+        "pos_iou_thr": 0.6,
+        "type": "Max3DIoUAssigner"
+      },
+      "debug": false,
+      "pos_weight": -1
+    },
+    "type": "ImVoxelNet"
+  },
+  "optim_wrapper": {
+    "clip_grad": {
+      "max_norm": 35.0,
+      "norm_type": 2
+    },
+    "optimizer": {
+      "lr": 1e-05,
+      "type": "AdamW",
+      "weight_decay": 0.0001
+    },
+    "paramwise_cfg": {
+      "custom_keys": {
+        "backbone": {
+          "decay_mult": 1.0,
+          "lr_mult": 0.1
+        }
+      }
+    },
+    "type": "OptimWrapper"
+  },
+  "param_scheduler": [
+    {
+      "begin": 0,
+      "by_epoch": true,
+      "end": 5,
+      "gamma": 0.1,
+      "milestones": [
+        4
+      ],
+      "type": "MultiStepLR"
+    }
+  ],
+  "point_cloud_range": [
+    0,
+    -39.68,
+    -3,
+    69.12,
+    39.68,
+    1
+  ],
+  "randomness": {
+    "deterministic": false,
+    "seed": 2026
+  },
+  "resume": false,
+  "test_cfg": {
+    "type": "TestLoop"
+  },
+  "test_dataloader": {
+    "batch_size": 1,
+    "dataset": {
+      "ann_file": "dair_i_level_infos_val.pkl",
+      "backend_args": null,
+      "box_type_3d": "LiDAR",
+      "data_prefix": {
+        "img": "training/image_2"
+      },
+      "data_root": "${WORKSPACE}/data/processed/dair_i_kitti_level/",
+      "metainfo": {
+        "classes": [
+          "Car"
+        ]
+      },
+      "modality": {
+        "use_camera": true,
+        "use_lidar": false
+      },
+      "pipeline": [
+        {
+          "backend_args": null,
+          "type": "LoadImageFromFileMono3D"
+        },
+        {
+          "keep_ratio": true,
+          "scale": {
+            "__tuple__": [
+              1280,
+              384
+            ]
+          },
+          "type": "Resize"
+        },
+        {
+          "keys": [
+            "img"
+          ],
+          "type": "Pack3DDetInputs"
+        }
+      ],
+      "test_mode": true,
+      "type": "KittiDataset"
+    },
+    "drop_last": false,
+    "num_workers": 2,
+    "persistent_workers": true,
+    "sampler": {
+      "shuffle": false,
+      "type": "DefaultSampler"
+    }
+  },
+  "test_evaluator": [
+    {
+      "ann_file": "${WORKSPACE}/data/processed/dair_i_kitti_level/dair_i_level_infos_val.pkl",
+      "backend_args": null,
+      "metric": "bbox",
+      "type": "KittiMetric"
+    },
+    {
+      "out_file_path": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/imvoxelnet/finetune_full/100pct/seed2026/evaluation/predictions.pkl",
+      "type": "DumpResults"
+    }
+  ],
+  "test_pipeline": [
+    {
+      "backend_args": null,
+      "type": "LoadImageFromFileMono3D"
+    },
+    {
+      "keep_ratio": true,
+      "scale": {
+        "__tuple__": [
+          1280,
+          384
+        ]
+      },
+      "type": "Resize"
+    },
+    {
+      "keys": [
+        "img"
+      ],
+      "type": "Pack3DDetInputs"
+    }
+  ],
+  "train_cfg": {
+    "max_epochs": 5,
+    "type": "EpochBasedTrainLoop",
+    "val_interval": 1
+  },
+  "train_dataloader": {
+    "batch_size": 2,
+    "dataset": {
+      "dataset": {
+        "ann_file": "dair_i_infos_train.pkl",
+        "backend_args": null,
+        "box_type_3d": "LiDAR",
+        "data_prefix": {
+          "img": "training/image_2"
+        },
+        "data_root": "data/processed/dair_i_kitti/",
+        "metainfo": {
+          "classes": [
+            "Car"
+          ]
+        },
+        "modality": {
+          "use_camera": true,
+          "use_lidar": false
+        },
+        "pipeline": [
+          {
+            "backend_args": null,
+            "type": "LoadAnnotations3D"
+          },
+          {
+            "backend_args": null,
+            "type": "LoadImageFromFileMono3D"
+          },
+          {
+            "flip_ratio_bev_horizontal": 0.5,
+            "type": "RandomFlip3D"
+          },
+          {
+            "keep_ratio": true,
+            "scale": [
+              {
+                "__tuple__": [
+                  1173,
+                  352
+                ]
+              },
+              {
+                "__tuple__": [
+                  1387,
+                  416
+                ]
+              }
+            ],
+            "type": "RandomResize"
+          },
+          {
+            "point_cloud_range": [
+              0,
+              -39.68,
+              -3,
+              69.12,
+              39.68,
+              1
+            ],
+            "type": "ObjectRangeFilter"
+          },
+          {
+            "keys": [
+              "img",
+              "gt_bboxes_3d",
+              "gt_labels_3d"
+            ],
+            "type": "Pack3DDetInputs"
+          }
+        ],
+        "test_mode": false,
+        "type": "KittiDataset"
+      },
+      "times": 3,
+      "type": "RepeatDataset"
+    },
+    "num_workers": 2,
+    "persistent_workers": true,
+    "sampler": {
+      "shuffle": true,
+      "type": "DefaultSampler"
+    }
+  },
+  "train_pipeline": [
+    {
+      "backend_args": null,
+      "type": "LoadAnnotations3D"
+    },
+    {
+      "backend_args": null,
+      "type": "LoadImageFromFileMono3D"
+    },
+    {
+      "flip_ratio_bev_horizontal": 0.5,
+      "type": "RandomFlip3D"
+    },
+    {
+      "keep_ratio": true,
+      "scale": [
+        {
+          "__tuple__": [
+            1173,
+            352
+          ]
+        },
+        {
+          "__tuple__": [
+            1387,
+            416
+          ]
+        }
+      ],
+      "type": "RandomResize"
+    },
+    {
+      "point_cloud_range": [
+        0,
+        -39.68,
+        -3,
+        69.12,
+        39.68,
+        1
+      ],
+      "type": "ObjectRangeFilter"
+    },
+    {
+      "keys": [
+        "img",
+        "gt_bboxes_3d",
+        "gt_labels_3d"
+      ],
+      "type": "Pack3DDetInputs"
+    }
+  ],
+  "val_cfg": {
+    "type": "ValLoop"
+  },
+  "val_dataloader": {
+    "batch_size": 1,
+    "dataset": {
+      "ann_file": "dair_i_infos_val.pkl",
+      "backend_args": null,
+      "box_type_3d": "LiDAR",
+      "data_prefix": {
+        "img": "training/image_2"
+      },
+      "data_root": "data/processed/dair_i_kitti/",
+      "metainfo": {
+        "classes": [
+          "Car"
+        ]
+      },
+      "modality": {
+        "use_camera": true,
+        "use_lidar": false
+      },
+      "pipeline": [
+        {
+          "backend_args": null,
+          "type": "LoadImageFromFileMono3D"
+        },
+        {
+          "keep_ratio": true,
+          "scale": {
+            "__tuple__": [
+              1280,
+              384
+            ]
+          },
+          "type": "Resize"
+        },
+        {
+          "keys": [
+            "img"
+          ],
+          "type": "Pack3DDetInputs"
+        }
+      ],
+      "test_mode": true,
+      "type": "KittiDataset"
+    },
+    "drop_last": false,
+    "num_workers": 2,
+    "persistent_workers": true,
+    "sampler": {
+      "shuffle": false,
+      "type": "DefaultSampler"
+    }
+  },
+  "val_evaluator": {
+    "ann_file": "data/processed/dair_i_kitti/dair_i_infos_val.pkl",
+    "backend_args": null,
+    "metric": "bbox",
+    "type": "KittiMetric"
+  },
+  "vis_backends": [
+    {
+      "type": "LocalVisBackend"
+    }
+  ],
+  "visualizer": {
+    "name": "visualizer",
+    "type": "Det3DLocalVisualizer",
+    "vis_backends": [
+      {
+        "type": "LocalVisBackend"
+      }
+    ]
+  },
+  "work_dir": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/imvoxelnet/finetune_full/100pct/seed2026/evaluation"
+}

@@ -1,0 +1,17 @@
+{
+  "model": "imvoxelnet",
+  "candidate": "continued_epoch7",
+  "score": 29.0653,
+  "selection_split": "development",
+  "selection_metric": "Car_3D_AP40_moderate_strict",
+  "all_candidates": {
+    "old_epoch3": 27.3496,
+    "old_epoch4": 26.5461,
+    "continued_epoch4": 21.7068,
+    "continued_epoch5": 22.226,
+    "continued_epoch6": 20.0729,
+    "continued_epoch7": 29.0653,
+    "continued_epoch8": 28.4604
+  },
+  "evaluation_used_for_selection": false
+}

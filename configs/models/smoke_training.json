@@ -1,0 +1,558 @@
+{
+  "backend_args": null,
+  "class_names": [
+    "Pedestrian",
+    "Cyclist",
+    "Car"
+  ],
+  "data_root": "${WORKSPACE}/data/processed/dair_i_kitti_level/",
+  "dataset_type": "KittiDataset",
+  "default_hooks": {
+    "checkpoint": {
+      "interval": 1,
+      "max_keep_ckpts": 2,
+      "type": "CheckpointHook"
+    },
+    "logger": {
+      "interval": 50,
+      "type": "LoggerHook"
+    },
+    "param_scheduler": {
+      "type": "ParamSchedulerHook"
+    },
+    "sampler_seed": {
+      "type": "DistSamplerSeedHook"
+    },
+    "timer": {
+      "type": "IterTimerHook"
+    },
+    "visualization": {
+      "type": "Det3DVisualizationHook"
+    }
+  },
+  "default_scope": "mmdet3d",
+  "env_cfg": {
+    "cudnn_benchmark": false,
+    "dist_cfg": {
+      "backend": "nccl"
+    },
+    "mp_cfg": {
+      "mp_start_method": "fork",
+      "opencv_num_threads": 0
+    }
+  },
+  "eval_pipeline": [
+    {
+      "backend_args": null,
+      "type": "LoadImageFromFileMono3D"
+    },
+    {
+      "keys": [
+        "img"
+      ],
+      "type": "Pack3DDetInputs"
+    }
+  ],
+  "find_unused_parameters": true,
+  "input_modality": {
+    "use_camera": true,
+    "use_lidar": false
+  },
+  "load_from": "${WORKSPACE}/modele/smoke-kitti/smoke_kitti_3class_20210929.pth",
+  "log_level": "INFO",
+  "log_processor": {
+    "by_epoch": true,
+    "type": "LogProcessor",
+    "window_size": 50
+  },
+  "max_epochs": 8,
+  "metainfo": {
+    "classes": [
+      "Pedestrian",
+      "Cyclist",
+      "Car"
+    ]
+  },
+  "model": {
+    "backbone": {
+      "depth": 34,
+      "frozen_stages": -1,
+      "in_channels": 3,
+      "init_cfg": null,
+      "norm_cfg": {
+        "num_groups": 32,
+        "type": "GN"
+      },
+      "type": "DLANet"
+    },
+    "bbox_head": {
+      "attr_branch": {
+        "__tuple__": []
+      },
+      "bbox_code_size": 7,
+      "bbox_coder": {
+        "base_depth": {
+          "__tuple__": [
+            28.01,
+            16.32
+          ]
+        },
+        "base_dims": {
+          "__tuple__": [
+            {
+              "__tuple__": [
+                0.88,
+                1.73,
+                0.67
+              ]
+            },
+            {
+              "__tuple__": [
+                1.78,
+                1.7,
+                0.58
+              ]
+            },
+            {
+              "__tuple__": [
+                3.88,
+                1.63,
+                1.53
+              ]
+            }
+          ]
+        },
+        "code_size": 7,
+        "type": "SMOKECoder"
+      },
+      "cls_branch": {
+        "__tuple__": [
+          256
+        ]
+      },
+      "conv_bias": true,
+      "dcn_on_last_conv": false,
+      "diff_rad_by_sin": false,
+      "dim_channel": [
+        3,
+        4,
+        5
+      ],
+      "dir_branch": {
+        "__tuple__": []
+      },
+      "dir_offset": 0,
+      "feat_channels": 64,
+      "group_reg_dims": {
+        "__tuple__": [
+          8
+        ]
+      },
+      "in_channels": 64,
+      "loss_attr": null,
+      "loss_bbox": {
+        "loss_weight": 0.0033333333333333335,
+        "reduction": "sum",
+        "type": "mmdet.L1Loss"
+      },
+      "loss_cls": {
+        "loss_weight": 1.0,
+        "type": "mmdet.GaussianFocalLoss"
+      },
+      "loss_dir": {
+        "loss_weight": 1.0,
+        "type": "mmdet.CrossEntropyLoss",
+        "use_sigmoid": false
+      },
+      "num_attrs": 0,
+      "num_classes": 3,
+      "ori_channel": [
+        6,
+        7
+      ],
+      "pred_attrs": false,
+      "pred_velo": false,
+      "reg_branch": {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              256
+            ]
+          }
+        ]
+      },
+      "stacked_convs": 0,
+      "strides": null,
+      "type": "SMOKEMono3DHead",
+      "use_direction_classifier": false
+    },
+    "data_preprocessor": {
+      "bgr_to_rgb": true,
+      "mean": [
+        123.675,
+        116.28,
+        103.53
+      ],
+      "pad_size_divisor": 32,
+      "std": [
+        58.395,
+        57.12,
+        57.375
+      ],
+      "type": "Det3DDataPreprocessor"
+    },
+    "neck": {
+      "end_level": 5,
+      "in_channels": [
+        16,
+        32,
+        64,
+        128,
+        256,
+        512
+      ],
+      "norm_cfg": {
+        "num_groups": 32,
+        "type": "GN"
+      },
+      "start_level": 2,
+      "type": "DLANeck"
+    },
+    "test_cfg": {
+      "local_maximum_kernel": 3,
+      "max_per_img": 100,
+      "topK": 100
+    },
+    "train_cfg": null,
+    "type": "SMOKEMono3D"
+  },
+  "optim_wrapper": {
+    "clip_grad": null,
+    "optimizer": {
+      "lr": 2.5e-05,
+      "type": "Adam"
+    },
+    "type": "OptimWrapper"
+  },
+  "param_scheduler": [
+    {
+      "begin": 0,
+      "by_epoch": true,
+      "end": 8,
+      "gamma": 0.1,
+      "milestones": [
+        5
+      ],
+      "type": "MultiStepLR"
+    }
+  ],
+  "randomness": {
+    "deterministic": false,
+    "seed": 2026
+  },
+  "resume": false,
+  "test_cfg": {
+    "type": "TestLoop"
+  },
+  "test_dataloader": {
+    "batch_size": 1,
+    "dataset": {
+      "ann_file": "dair_i_level_infos_val.pkl",
+      "backend_args": null,
+      "box_type_3d": "Camera",
+      "data_prefix": {
+        "img": "training/image_2"
+      },
+      "data_root": "${WORKSPACE}/data/processed/dair_i_kitti_level/",
+      "load_type": "fov_image_based",
+      "metainfo": {
+        "classes": [
+          "Pedestrian",
+          "Cyclist",
+          "Car"
+        ]
+      },
+      "modality": {
+        "use_camera": true,
+        "use_lidar": false
+      },
+      "pipeline": [
+        {
+          "backend_args": null,
+          "type": "LoadImageFromFileMono3D"
+        },
+        {
+          "down_ratio": 4,
+          "img_scale": {
+            "__tuple__": [
+              1280,
+              384
+            ]
+          },
+          "type": "AffineResize"
+        },
+        {
+          "keys": [
+            "img"
+          ],
+          "type": "Pack3DDetInputs"
+        }
+      ],
+      "test_mode": true,
+      "type": "KittiDataset"
+    },
+    "drop_last": false,
+    "num_workers": 2,
+    "persistent_workers": true,
+    "sampler": {
+      "shuffle": false,
+      "type": "DefaultSampler"
+    }
+  },
+  "test_evaluator": {
+    "ann_file": "${WORKSPACE}/data/processed/dair_i_kitti_level/dair_i_level_infos_val.pkl",
+    "backend_args": null,
+    "metric": "bbox",
+    "type": "KittiMetric"
+  },
+  "test_pipeline": [
+    {
+      "backend_args": null,
+      "type": "LoadImageFromFileMono3D"
+    },
+    {
+      "down_ratio": 4,
+      "img_scale": {
+        "__tuple__": [
+          1280,
+          384
+        ]
+      },
+      "type": "AffineResize"
+    },
+    {
+      "keys": [
+        "img"
+      ],
+      "type": "Pack3DDetInputs"
+    }
+  ],
+  "train_cfg": {
+    "max_epochs": 8,
+    "type": "EpochBasedTrainLoop",
+    "val_interval": 1
+  },
+  "train_dataloader": {
+    "batch_size": 2,
+    "dataset": {
+      "ann_file": "dair_i_level_infos_train_100pct.pkl",
+      "backend_args": null,
+      "box_type_3d": "Camera",
+      "data_prefix": {
+        "img": "training/image_2"
+      },
+      "data_root": "${WORKSPACE}/data/processed/dair_i_kitti_level/",
+      "load_type": "fov_image_based",
+      "metainfo": {
+        "classes": [
+          "Pedestrian",
+          "Cyclist",
+          "Car"
+        ]
+      },
+      "modality": {
+        "use_camera": true,
+        "use_lidar": false
+      },
+      "pipeline": [
+        {
+          "backend_args": null,
+          "type": "LoadImageFromFileMono3D"
+        },
+        {
+          "type": "LoadAnnotations3D",
+          "with_attr_label": false,
+          "with_bbox": true,
+          "with_bbox_3d": true,
+          "with_bbox_depth": true,
+          "with_label": true,
+          "with_label_3d": true
+        },
+        {
+          "flip_ratio_bev_horizontal": 0.5,
+          "type": "RandomFlip3D"
+        },
+        {
+          "aug_prob": 0.3,
+          "shift_scale": {
+            "__tuple__": [
+              0.2,
+              0.4
+            ]
+          },
+          "type": "RandomShiftScale"
+        },
+        {
+          "down_ratio": 4,
+          "img_scale": {
+            "__tuple__": [
+              1280,
+              384
+            ]
+          },
+          "type": "AffineResize"
+        },
+        {
+          "keys": [
+            "img",
+            "gt_bboxes",
+            "gt_bboxes_labels",
+            "gt_bboxes_3d",
+            "gt_labels_3d",
+            "centers_2d",
+            "depths"
+          ],
+          "type": "Pack3DDetInputs"
+        }
+      ],
+      "test_mode": false,
+      "type": "KittiDataset"
+    },
+    "num_workers": 2,
+    "persistent_workers": true,
+    "sampler": {
+      "shuffle": true,
+      "type": "DefaultSampler"
+    }
+  },
+  "train_pipeline": [
+    {
+      "backend_args": null,
+      "type": "LoadImageFromFileMono3D"
+    },
+    {
+      "type": "LoadAnnotations3D",
+      "with_attr_label": false,
+      "with_bbox": true,
+      "with_bbox_3d": true,
+      "with_bbox_depth": true,
+      "with_label": true,
+      "with_label_3d": true
+    },
+    {
+      "flip_ratio_bev_horizontal": 0.5,
+      "type": "RandomFlip3D"
+    },
+    {
+      "aug_prob": 0.3,
+      "shift_scale": {
+        "__tuple__": [
+          0.2,
+          0.4
+        ]
+      },
+      "type": "RandomShiftScale"
+    },
+    {
+      "down_ratio": 4,
+      "img_scale": {
+        "__tuple__": [
+          1280,
+          384
+        ]
+      },
+      "type": "AffineResize"
+    },
+    {
+      "keys": [
+        "img",
+        "gt_bboxes",
+        "gt_bboxes_labels",
+        "gt_bboxes_3d",
+        "gt_labels_3d",
+        "centers_2d",
+        "depths"
+      ],
+      "type": "Pack3DDetInputs"
+    }
+  ],
+  "val_cfg": {
+    "type": "ValLoop"
+  },
+  "val_dataloader": {
+    "batch_size": 1,
+    "dataset": {
+      "ann_file": "dair_i_level_infos_val.pkl",
+      "backend_args": null,
+      "box_type_3d": "Camera",
+      "data_prefix": {
+        "img": "training/image_2"
+      },
+      "data_root": "${WORKSPACE}/data/processed/dair_i_kitti_level/",
+      "load_type": "fov_image_based",
+      "metainfo": {
+        "classes": [
+          "Pedestrian",
+          "Cyclist",
+          "Car"
+        ]
+      },
+      "modality": {
+        "use_camera": true,
+        "use_lidar": false
+      },
+      "pipeline": [
+        {
+          "backend_args": null,
+          "type": "LoadImageFromFileMono3D"
+        },
+        {
+          "down_ratio": 4,
+          "img_scale": {
+            "__tuple__": [
+              1280,
+              384
+            ]
+          },
+          "type": "AffineResize"
+        },
+        {
+          "keys": [
+            "img"
+          ],
+          "type": "Pack3DDetInputs"
+        }
+      ],
+      "test_mode": true,
+      "type": "KittiDataset"
+    },
+    "drop_last": false,
+    "num_workers": 2,
+    "persistent_workers": true,
+    "sampler": {
+      "shuffle": false,
+      "type": "DefaultSampler"
+    }
+  },
+  "val_evaluator": {
+    "ann_file": "${WORKSPACE}/data/processed/dair_i_kitti_level/dair_i_level_infos_val.pkl",
+    "backend_args": null,
+    "metric": "bbox",
+    "type": "KittiMetric"
+  },
+  "vis_backends": [
+    {
+      "type": "LocalVisBackend"
+    }
+  ],
+  "visualizer": {
+    "name": "visualizer",
+    "type": "Det3DLocalVisualizer",
+    "vis_backends": [
+      {
+        "type": "LocalVisBackend"
+      }
+    ]
+  },
+  "work_dir": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/smoke/finetune_full/100pct/seed2026"
+}

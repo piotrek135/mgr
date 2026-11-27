@@ -1,0 +1,36 @@
+{
+  "base": "configs/models/imvoxelnet_inference.json",
+  "changes": [
+    {
+      "path": [
+        "test_dataloader",
+        "dataset",
+        "ann_file"
+      ],
+      "value": "${WORKSPACE}/experiments/results/scene_geometry/final_geometry_v1/calibration_variants/g2_pitch_m0p5/dair_i_level_infos_val_variant.pkl"
+    },
+    {
+      "path": [
+        "test_evaluator"
+      ],
+      "value": [
+        {
+          "ann_file": "${WORKSPACE}/data/processed/dair_i_kitti_level/dair_i_level_infos_val.pkl",
+          "backend_args": null,
+          "metric": "bbox",
+          "type": "KittiMetric"
+        },
+        {
+          "out_file_path": "${WORKSPACE}/experiments/results/scene_geometry/final_geometry_v1/inference/imvoxelnet/g2_pitch_m0p5/full/predictions.pkl",
+          "type": "DumpResults"
+        }
+      ]
+    },
+    {
+      "path": [
+        "work_dir"
+      ],
+      "value": "${WORKSPACE}/experiments/results/scene_geometry/final_geometry_v1/inference/imvoxelnet/g2_pitch_m0p5/full"
+    }
+  ]
+}

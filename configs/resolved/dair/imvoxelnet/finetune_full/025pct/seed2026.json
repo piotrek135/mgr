@@ -1,0 +1,45 @@
+{
+  "base": "configs/models/imvoxelnet_training.json",
+  "changes": [
+    {
+      "path": [
+        "launcher"
+      ],
+      "delete": true
+    },
+    {
+      "path": [
+        "load_from"
+      ],
+      "value": "${WORKSPACE}/modele/imvoxelnet-dair/imvoxelnet_kitti_vehicle_20210830.pth"
+    },
+    {
+      "path": [
+        "resume"
+      ],
+      "value": false
+    },
+    {
+      "path": [
+        "train_cfg",
+        "val_interval"
+      ],
+      "value": 9
+    },
+    {
+      "path": [
+        "train_dataloader",
+        "dataset",
+        "dataset",
+        "ann_file"
+      ],
+      "value": "dair_i_level_infos_train_025pct.pkl"
+    },
+    {
+      "path": [
+        "work_dir"
+      ],
+      "value": "${WORKSPACE}/experiments/results/adaptation/final_finetuning_v1/imvoxelnet/finetune_full/025pct/seed2026"
+    }
+  ]
+}

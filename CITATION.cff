@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cytując ten kod, wskaż również odpowiadającą mu pracę magisterską i artykuły użytych metod."
+title: "Monokularna detekcja 3D w kamerach infrastrukturalnych — kod eksperymentów"
+authors:
+  - family-names: "Szczerba"
+    given-names: "Piotr"
+license: Apache-2.0
+version: 1.0.0
+type: software
+abstract: "Kod odtwarzający eksperymenty SMOKE, ImVoxelNet, kalibracji sceny i SimpleTrack na danych DAIR-V2X-I i V2X-Seq-SPD."

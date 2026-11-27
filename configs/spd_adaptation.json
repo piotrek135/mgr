@@ -1,0 +1,20 @@
+{
+  "version": "spd_continued_finetuning_v1",
+  "source_epoch": 3,
+  "final_epoch": 8,
+  "decay_from_epoch": 7,
+  "gamma": 0.1,
+  "models": {
+    "smoke": {"base_lr": 0.000025},
+    "imvoxelnet": {"base_lr": 0.0001}
+  },
+  "batch_size": 2,
+  "seed": 2026,
+  "selection_metric": "Car_3D_AP40_moderate_strict",
+  "selection_candidates": "old epoch 3, old epoch 4, continued epochs 4-8",
+  "selection_tie_break": "earliest candidate in the above fixed order",
+  "optimizer": "resume state and moments; do not reset",
+  "scheduler": "do not restore the old 4-epoch scheduler; set absolute epoch-based LR explicitly",
+  "protocol": "SPD_N0_v2",
+  "clockwise": false
+}
